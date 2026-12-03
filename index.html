@@ -96,6 +96,15 @@
          }).catch(err => console.error('log failed:', err));
       }
    </script>
+
+   <script src="pageStuff.js?v=46"></script>
+   <script>
+      // After the page loads...
+      $(window).on('load', function () {
+         pS.logEntry("newsletters");
+      });
+   </script>
+
 </head>
 
 <body>
