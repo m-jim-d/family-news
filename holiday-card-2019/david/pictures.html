@@ -15,7 +15,17 @@
          font-family: "Times New Roman", Times, serif;
       }
    </style>
+
+   <script src="../../jquery-3.7.1.min.js?v=47"></script>
+   <script src="../../pageStuff.js?v=47"></script>
+   <script>
+      pS.logEntry("our-David-photos");
+      document.addEventListener('DOMContentLoaded', function () {
+         pS.checkForAbsoluteLinks();
+      });
+   </script>
 </head>
+
 <body>
    <h1>Our David</h1>
    <p class="subtitle">This collection of photos was gathered for David's memorial service, 
@@ -666,6 +676,7 @@
       <img id="lightbox-img" src="" alt="">
       <div class="lightbox-caption" id="lightbox-caption"></div>
    </div>
+
    <script>
       document.querySelectorAll('.gallery-item').forEach(item => {
          item.tabIndex = 0;
@@ -679,19 +690,6 @@
          });
       });
    </script>
-   <script>
-      function logEntryToWorker(eventDescription, mode = 'normal') {
-         const workerURL = 'https://triquence.org/pvent';
-         const payload = { mode: mode, eventDesc: eventDescription };
 
-         fetch(workerURL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-         }).catch(err => console.error('log failed:', err));
-      }
-
-      logEntryToWorker('our-David-photos');
-   </script>
 </body>
 </html>
